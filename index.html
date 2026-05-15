@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tech-Community | Espace CV des Informaticiens</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-card: #0b1020;
+      --primary: #4e8cff;
+      --primary-soft: rgba(78, 140, 255, 0.15);
+      --accent: #a855ff;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --success: #22c55e;
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #111827 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.65), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 0, #e5e7eb 0, #4f46e5 30%, #0ea5e9 55%, #020617 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.6);
+      box-shadow: 0 0 15px rgba(15, 23, 42, 0.9) inset;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 3 points admin */
+
+    .admin-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .admin-dots:hover {
+      background: rgba(15, 23, 42, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .admin-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.8);
+    }
+
+    .admin-dots span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    /* MAIN LAYOUT */
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 40px;
+      align-items: center;
+      padding: 10px 0 36px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.1rem, 3vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-left h1 span {
+      background: linear-gradient(90deg, #38bdf8, #a855ff, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .badge--primary {
+      border-color: rgba(59, 130, 246, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.9));
+      color: #e5f0ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #a855ff);
+      box-shadow: 0 15px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-stats div {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-stats span.value {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    /* HERO RIGHT – 3D CARD STYLE */
+
+    .hero-right {
+      position: relative;
+      perspective: 1400px;
+    }
+
+    .hero-card {
+      border-radius: 22px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      animation: floatCard 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      0% { transform: rotateX(9deg) rotateY(-6deg) translateY(0); }
+      50% { transform: rotateX(12deg) rotateY(-2deg) translateY(-4px); }
+      100% { transform: rotateX(8deg) rotateY(5deg) translateY(0); }
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .hero-card-title {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+    }
+
+    .hero-status-pill {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-status-pill span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+    }
+
+    .hero-card-body {
+      display: grid;
+      grid-template-columns: 1.4fr 1.8fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 0 0, #1f2937, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-avatar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.28), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    .hero-avatar-initials {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #d1d5db;
+    }
+
+    .hero-card-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-info span.role {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tags span {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #e5e7eb;
+    }
+
+    .hero-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-rating strong {
+      color: #facc15;
+    }
+
+    .hero-cta-main {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* SECTION TITLES */
+
+    .section {
+      margin-top: 40px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* PROFILS GRID */
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.8);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.7);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+    }
+
+    .profile-image {
+      position: relative;
+      height: 170px;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      overflow: hidden;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.15);
+    }
+
+    .profile-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent 65%);
+    }
+
+    .profile-body {
+      padding: 14px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .profile-role {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .profile-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .profile-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .skill-pill {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #e5e7eb;
+    }
+
+    .profile-description {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .rating-stars span.star {
+      color: #4b5563;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+    .rating-stars span.star.active {
+      color: #facc15;
+      transform: translateY(-1px);
+    }
+
+    .profile-cta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(31, 41, 55, 0.9);
+    }
+
+    .profile-comments {
+      padding: 0 14px 12px;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+      margin-top: 8px;
+      font-size: 0.76rem;
+    }
+
+    .comments-list {
+      max-height: 90px;
+      overflow-y: auto;
+      margin-bottom: 6px;
+      padding-right: 6px;
+    }
+
+    .comment-item {
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .comment-item span.author {
+      color: #e5e7eb;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      outline: none;
+    }
+
+    .comment-form input::placeholder {
+      color: #6b7280;
+    }
+
+    .comment-form button {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #3b82f6, #a855ff);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Like button */
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .like-btn:hover {
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .like-btn.liked {
+      color: #f97373;
+      background: rgba(127, 29, 29, 0.4);
+    }
+
+    /* ADMIN PANEL */
+
+    .admin-panel {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .admin-panel.active {
+      display: flex;
+    }
+
+    .admin-dialog {
+      width: 100%;
+      max-width: 620px;
+      background: #020617;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+    }
+
+    .admin-dialog-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-dialog-header h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .admin-close {
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .admin-dialog-body {
+      padding: 16px 18px 16px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    .admin-login {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .admin-login label {
+      font-size: 0.8rem;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .admin-login input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .admin-login-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .admin-login-status span.ok {
+      color: var(--success);
+      font-weight: 600;
+    }
+    .admin-login-status span.error {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .admin-only {
+      opacity: 0.3;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .admin-only.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.7fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      outline: none;
+      resize: vertical;
+      min-height: 32px;
+    }
+
+    .form-group textarea {
+      min-height: 64px;
+    }
+
+    .form-helper {
+      font-size: 0.7rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .admin-form-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .small-tag {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #9ca3af;
+      margin-right: 4px;
+    }
+
+    /* INFO SECTION */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .why-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 12px 12px 11px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .why-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    /* CONTACT / FOOTER */
+
+    .contact-section {
+      margin-top: 40px;
+      padding: 16px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.4fr);
+      gap: 20px;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    .contact-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-section p {
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .contact-chip {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 26px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .contact-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 8px;
+      }
+      .hero-card {
+        animation: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ADMIN PANEL -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-dialog">
+      <div class="admin-dialog-header">
+        <h2>Espace Administrateur Tech-Community</h2>
+        <div class="admin-close" id="adminClose">&times;</div>
+      </div>
+      <div class="admin-dialog-body">
+        <div class="admin-login">
+          <label for="adminPassword">Mot de passe administrateur :</label>
+          <input type="password" id="adminPassword" placeholder="Entrer le mot de passe (indice : ppsspp12)">
+          <button class="btn btn-outline" id="adminLoginBtn">
+            <span class="icon">🔐</span> Se connecter
+          </button>
+          <div class="admin-login-status" id="adminStatus">
+            Accès réservé aux membres du groupe Tech-Community.
+          </div>
+        </div>
+
+        <!-- Formulaire d'ajout de profil / CV -->
+        <div class="admin-only" id="adminContent">
+          <div class="badge badge--primary">Création de profil / CV</div>
+
+          <div class="admin-form-grid">
+            <div>
+              <div class="form-group">
+                <label for="profileName">Nom & Prénoms</label>
+                <input type="text" id="profileName" placeholder="Ex: Koffi Jean">
+              </div>
+
+              <div class="form-group">
+                <label for="profileTitle">Titre professionnel</label>
+                <input type="text" id="profileTitle" placeholder="Ex: Développeur Full-Stack, Analyste SI...">
+              </div>
+
+              <div class="form-group">
+                <label for="profileImage">URL de la photo / avatar</label>
+                <input type="text" id="profileImage" placeholder="https://... (facultatif)">
+                <div class="form-helper">Utilise un lien d'image accessible (GitHub, Cloud, etc.)</div>
+              </div>
+
+              <div class="form-group">
+                <label for="profileLocation">Localisation (ville, pays)</label>
+                <input type="text" id="profileLocation" placeholder="Abidjan, Côte d’Ivoire (par ex.)">
+              </div>
+            </div>
+
+            <div>
+              <div class="form-group">
+                <label for="profileSkills">Compétences (séparées par des virgules)</label>
+                <input type="text" id="profileSkills" placeholder="Ex: Java, React, Cybersécurité, DevOps">
+              </div>
+
+              <div class="form-group">
+                <label for="profileTags">Tags / Domaines (séparés par des virgules)</label>
+                <input type="text" id="profileTags" placeholder="Cloud, IA, Réseau, Support, Freelance...">
+              </div>
+
+              <div class="form-group">
+                <label for="profileDescription">Résumé / Présentation</label>
+                <textarea id="profileDescription" placeholder="Présente ton expérience, ta valeur ajoutée, les types de projets que tu recherches."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-form-actions">
+            <button class="btn btn-outline" id="adminLogoutBtn">Se déconnecter</button>
+            <button class="btn btn-primary" id="createProfileBtn">
+              <span class="icon">➕</span> Publier ce profil
+            </button>
+          </div>
+
+          <div class="form-helper" style="margin-top:6px;">
+            Après publication, ton profil sera visible sur la page d’accueil pour tous les visiteurs (mais seul un admin peut créer / modifier).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <span>TECH-COMMUNITY</span>
+          <span>CV & Compétences des Informaticiens</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#profils">Profils</a>
+        <a href="#why">Pourquoi nous ?</a>
+        <a href="#contact">Contact</a>
+        <div class="admin-dots" id="adminDots" title="Connexion administrateur">
+          <div class="admin-dot"></div>
+          <div class="admin-dot"></div>
+          <div class="admin-dot"></div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-badges">
+          <span class="badge badge--primary">Communauté Tech africaine & internationale</span>
+          <span class="badge">Espace CV pour informaticiens</span>
+        </div>
+
+        <h1>Exposez vos compétences <span>au monde entier</span>.</h1>
+        <p class="hero-subtitle">
+          Tech-Community est la vitrine de votre savoir-faire informatique. Publiez votre CV,
+          mettez en avant vos projets, laissez vos clients liker, commenter et évaluer vos services.
+          Un seul espace, pour toute la communauté.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('profils').scrollIntoView({behavior:'smooth'})">
+            <span class="icon">📂</span> Découvrir les profils
+          </button>
+          <button class="btn btn-outline" id="heroAdminBtn">
+            <span class="icon">🛠</span> Espace Administrateur
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <span class="value" id="profilesCount">3</span> profils publiés
+          </div>
+          <div>
+            <span class="value">+10</span> domaines IT couverts
+          </div>
+          <div>
+            <span class="value">100%</span> visibilité publique
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Profil en avant</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Exemple de fiche Tech-Community</div>
+            </div>
+            <div class="hero-status-pill">
+              <span class="dot"></span> Disponible
+            </div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="hero-avatar">
+              <div class="hero-avatar-initials">TC</div>
+            </div>
+            <div class="hero-card-info">
+              <h3>Développeur Full-Stack & DevOps</h3>
+              <span class="role">Cloud • APIs • Sécurité</span>
+              <p>
+                Intégration de solutions web modernes, microservices, CI/CD et
+                infrastructures Cloud pour entreprises et startups.
+              </p>
+
+              <div class="hero-tags">
+                <span>Java / Spring</span>
+                <span>Node.js</span>
+                <span>React</span>
+                <span>Docker & Kubernetes</span>
+                <span>CI/CD</span>
+              </div>
+
+              <div class="hero-card-bottom">
+                <div class="hero-rating">
+                  <strong>4.9</strong> / 5 • 38 avis
+                </div>
+                <div>Temps de réponse moyen : &lt; 2h</div>
+              </div>
+              <div class="hero-cta-main">
+                <span>Un exemple de ce que votre profil peut devenir.</span>
+                <span style="color:#e5e7eb;">Publiez le vôtre &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILS -->
+
+    <section class="section" id="profils">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Profils Tech-Community</h2>
+          <p class="section-subtitle">
+            Découvrez les compétences des membres de notre groupe. Les visiteurs peuvent liker, commenter et noter chaque profil.
+          </p>
+        </div>
+      </div>
+
+      <div class="profiles-grid" id="profilesGrid">
+        <!-- Profils d'exemple -->
+      </div>
+    </section>
+
+    <!-- WHY -->
+
+    <section class="section" id="why">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Pourquoi choisir Tech-Community ?</h2>
+          <p class="section-subtitle">
+            Un espace unique où nos informaticiens peuvent présenter leur valeur, et où les clients peuvent évaluer la qualité des prestations.
+          </p>
+        </div>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card">
+          <h3>Vitrine professionnelle centralisée</h3>
+          <p>
+            Vos CV, vos projets, vos compétences : tout est réuni en un seul site, propre, lisible
+            et pensé pour des recruteurs, des entreprises et des partenaires techniques.
+          </p>
+        </article>
+        <article class="why-card">
+          <h3>Interaction directe avec les clients</h3>
+          <p>
+            Après chaque mission, vos clients peuvent liker votre profil, laisser des commentaires
+            et noter votre travail, pour renforcer votre crédibilité et votre réputation.
+          </p>
+        </article>
+        <article class="why-card">
+          <h3>Contrôle réservé aux administrateurs</h3>
+          <p>
+            Seuls les membres autorisés (administrateurs) peuvent publier ou modifier les profils.
+            Les visiteurs, eux, peuvent uniquement consulter les fiches et déposer un avis.
+          </p>
+        </article>
+        <article class="why-card">
+          <h3>Image forte & identité visuelle unique</h3>
+          <p>
+            Un design sombre, moderne et technologique, avec des couleurs qui différencient Tech-Community
+            des sites classiques. Une vraie identité, immédiatement mémorisable.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+      <div>
+        <h2>Mettre votre équipe en avant dès maintenant</h2>
+        <p>
+          Vous souhaitez présenter tout votre groupe d’informaticiens sur Tech-Community ?
+          Utilisez l’espace administrateur pour créer un profil par membre, avec ses compétences
+          et ses spécialités.
+        </p>
+
+        <div class="contact-chips">
+          <span class="contact-chip">Développement Web & Mobile</span>
+          <span class="contact-chip">Réseaux & Systèmes</span>
+          <span class="contact-chip">Cybersécurité</span>
+          <span class="contact-chip">Data & IA</span>
+          <span class="contact-chip">Support & Infogérance</span>
+        </div>
+      </div>
+      <div>
+        <p>Pour tout partenariat, projet ou demande spécifique, vous pouvez :</p>
+        <ul style="padding-left:18px;margin-bottom:6px;color:var(--text-muted);font-size:0.84rem;">
+          <li>contacter directement les membres via les coordonnées mentionnées sur leur CV ;</li>
+          <li>ou envoyer un e‑mail global à l’équipe Tech-Community (adresse à définir).</li>
+        </ul>
+        <p style="color:var(--text-muted);font-size:0.8rem;">
+          Tech-Community est pensé pour évoluer : ajout futur de messagerie interne, filtres
+          avancés, intégration LinkedIn / GitHub, et bien plus encore.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Tech-Community. Tous droits réservés.</span>
+    <span>Plateforme CV & compétences pour informaticiens.</span>
+  </footer>
+
+  <script>
+    // --- Données initiales (profils d'exemple) ---
+    const initialProfiles = [
+      {
+        name: "Kouamé Serge",
+        title: "Ingénieur Logiciel • Backend & Architecture",
+        image: "https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800",
+        location: "Abidjan, Côte d’Ivoire",
+        skills: ["Java", "Spring Boot", "Microservices", "PostgreSQL", "Docker"],
+        tags: ["Backend", "Architecture logicielle", "API REST"],
+        description: "Conception et développement d’architectures robustes pour applications métier critiques. Mise en place de microservices, APIs sécurisées, et intégration CI/CD.",
+        likes: 12,
+        rating: 4.8,
+        ratingCount: 24,
+        comments: [
+          { author: "Client PME", text: "Excellent accompagnement, application livrée dans les délais." },
+          { author: "Startup FinTech", text: "Très bonne maîtrise de la sécurité et des performances." }
+        ]
+      },
+      {
+        name: "Traoré Aïcha",
+        title: "Développeuse Front-End & UI Engineer",
+        image: "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=800",
+        location: "Dakar, Sénégal",
+        skills: ["React", "TypeScript", "Tailwind CSS", "UX/UI"],
+        tags: ["Front-End", "Design système", "Accessibilité"],
+        description: "Création d’interfaces modernes, rapides et accessibles. Intégration de maquettes, design system et optimisation de l’expérience utilisateur.",
+        likes: 18,
+        rating: 4.9,
+        ratingCount: 31,
+        comments: [
+          { author: "Agence Web", text: "Intégration pixel-perfect, très professionnelle." }
+        ]
+      },
+      {
+        name: "N’Guessan David",
+        title: "Admin Systèmes & Réseaux • DevOps",
+        image: "https://images.pexels.com/photos/1181355/pexels-photo-1181355.jpeg?auto=compress&cs=tinysrgb&w=800",
+        location: "Cotonou, Bénin",
+        skills: ["Linux", "Cisco", "Ansible", "Kubernetes", "Monitoring"],
+        tags: ["Réseaux", "Infra", "Sécurité", "DevOps"],
+        description: "Mise en place et supervision d’infrastructures hautement disponibles. Automatisation, monitoring, sécurité réseau et support 24/7.",
+        likes: 9,
+        rating: 4.7,
+        ratingCount: 17,
+        comments: [
+          { author: "ESN", text: "Très réactif sur les incidents, bonne communication." }
+        ]
+      }
+    ];
+
+    // --- Etat global ---
+    let profiles = [...initialProfiles];
+    let isAdmin = false;
+
+    // --- Helpers ---
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function renderProfiles() {
+      const grid = $("profilesGrid");
+      grid.innerHTML = "";
+      profiles.forEach((profile, index) => {
+        const card = document.createElement("article");
+        card.className = "profile-card";
+
+        const imgHtml = profile.image
+          ? `<img src="${profile.image}" alt="Photo de ${profile.name}" onerror="this.style.display='none';">`
+          : "";
+
+        const avgRating = profile.rating ? profile.rating.toFixed(1) : "0.0";
+
+        card.innerHTML = `
+          <div class="profile-image">
+            ${imgHtml}
+            <div class="profile-gradient"></div>
+          </div>
+          <div class="profile-body">
+            <div class="profile-header">
+              <div>
+                <div class="profile-name">${profile.name}</div>
+                <div class="profile-role">${profile.title}</div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);text-align:right;">
+                <div>${profile.location || ""}</div>
+                <div>${avgRating} ★ (${profile.ratingCount || 0} avis)</div>
+              </div>
+            </div>
+
+            <div class="profile-skills">
+              ${profile.skills.map(s => `<span class="skill-pill">${s}</span>`).join("")}
+            </div>
+
+            <p class="profile-description">${profile.description}</p>
+
+            <div class="profile-actions">
+              <div class="like-btn" data-index="${index}">
+                <span>❤</span>
+                <span class="like-count">${profile.likes || 0}</span>
+              </div>
+              <div class="rating-stars" data-index="${index}">
+                ${[1,2,3,4,5].map(i => `<span class="star" data-star="${i}">★</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="profile-cta-line">
+              <span class="small-tag">${(profile.tags || []).join(" • ")}</span>
+            </div>
+          </div>
+
+          <div class="profile-comments">
+            <div class="comments-list">
+              ${(profile.comments || []).map(c => `
+                <div class="comment-item">
+                  <span class="author">${c.author} :</span> ${c.text}
+                </div>
+              `).join("")}
+            </div>
+            <form class="comment-form" data-index="${index}">
+              <input type="text" name="comment" placeholder="Laisser un commentaire public..." required>
+              <button type="submit">Poster</button>
+            </form>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      $("profilesCount").textContent = profiles.length.toString();
+      attachProfileEvents();
+    }
+
+    function attachProfileEvents() {
+      // Likes
+      document.querySelectorAll(".like-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const index = parseInt(btn.dataset.index, 10);
+          profiles[index].likes = (profiles[index].likes || 0) + 1;
+          btn.classList.add("liked");
+          btn.querySelector(".like-count").textContent = profiles[index].likes.toString();
+          setTimeout(() => btn.classList.remove("liked"), 600);
+        });
+      });
+
+      // Notes
+      document.querySelectorAll(".rating-stars").forEach(container => {
+        const index = parseInt(container.dataset.index, 10);
+        const stars = container.querySelectorAll(".star");
+
+        stars.forEach(star => {
+          star.addEventListener("mouseover", () => {
+            const value = parseInt(star.dataset.star, 10);
+            stars.forEach((s, i) => s.classList.toggle("active", i < value));
+          });
+
+          star.addEventListener("click", () => {
+            const value = parseInt(star.dataset.star, 10);
+            const p = profiles[index];
+            const total = (p.rating || 0) * (p.ratingCount || 0) + value;
+            p.ratingCount = (p.ratingCount || 0) + 1;
+            p.rating = total / p.ratingCount;
+            renderProfiles();
+          });
+        });
+
+        container.addEventListener("mouseleave", () => {
+          stars.forEach(s => s.classList.remove("active"));
+        });
+      });
+
+      // Commentaires
+      document.querySelectorAll(".comment-form").forEach(form => {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const index = parseInt(form.dataset.index, 10);
+          const input = form.querySelector("input[name='comment']");
+          const text = input.value.trim();
+          if (!text) return;
+          profiles[index].comments = profiles[index].comments || [];
+          profiles[index].comments.push({
+            author: "Visiteur",
+            text
+          });
+          input.value = "";
+          renderProfiles();
+        });
+      });
+    }
+
+    // --- Admin login / logout ---
+    const ADMIN_PASSWORD = "ppsspp12";
+
+    function updateAdminUI() {
+      const adminContent = $("adminContent");
+      if (isAdmin) {
+        adminContent.classList.add("active");
+        $("adminStatus").innerHTML = `<span class="ok">Connecté en tant qu’administrateur.</span>`;
+      } else {
+        adminContent.classList.remove("active");
+        $("adminStatus").innerHTML = `Accès réservé aux membres du groupe Tech-Community.`;
+      }
+    }
+
+    // --- Initialisation ---
+    document.addEventListener("DOMContentLoaded", () => {
+      // Profils
+      renderProfiles();
+
+      // Année footer
+      $("year").textContent = new Date().getFullYear();
+
+      // Ouvrir / fermer panneau admin
+      $("adminDots").addEventListener("click", () => {
+        $("adminPanel").classList.add("active");
+      });
+      $("heroAdminBtn").addEventListener("click", () => {
+        $("adminPanel").classList.add("active");
+      });
+      $("adminClose").addEventListener("click", () => {
+        $("adminPanel").classList.remove("active");
+      });
+
+      // Connexion admin
+      $("adminLoginBtn").addEventListener("click", () => {
+        const value = $("adminPassword").value;
+        if (value === ADMIN_PASSWORD) {
+          isAdmin = true;
+          updateAdminUI();
+        } else {
+          $("adminStatus").innerHTML = `<span class="error">Mot de passe incorrect.</span> Accès refusé.`;
+        }
+      });
+
+      // Déconnexion
+      $("adminLogoutBtn").addEventListener("click", () => {
+        isAdmin = false;
+        $("adminPassword").value = "";
+        updateAdminUI();
+      });
+
+      // Création de profil
+      $("createProfileBtn").addEventListener("click", () => {
+        if (!isAdmin) {
+          alert("Vous devez être connecté en tant qu’administrateur pour publier un profil.");
+          return;
+        }
+        const name = $("profileName").value.trim();
+        const title = $("profileTitle").value.trim();
+        const image = $("profileImage").value.trim();
+        const location = $("profileLocation").value.trim();
+        const skills = $("profileSkills").value.split(",").map(s => s.trim()).filter(Boolean);
+        const tags = $("profileTags").value.split(",").map(s => s.trim()).filter(Boolean);
+        const description = $("profileDescription").value.trim();
+
+        if (!name || !title || !description) {
+          alert("Merci de renseigner au minimum : Nom, Titre professionnel et Résumé.");
+          return;
+        }
+
+        const newProfile = {
+          name,
+          title,
+          image,
+          location,
+          skills,
+          tags,
+          description,
+          likes: 0,
+          rating: 0,
+          ratingCount: 0,
+          comments: []
+        };
+
+        profiles.unshift(newProfile);
+        renderProfiles();
+
+        // Reset form
+        $("profileName").value = "";
+        $("profileTitle").value = "";
+        $("profileImage").value = "";
+        $("profileLocation").value = "";
+        $("profileSkills").value = "";
+        $("profileTags").value = "";
+        $("profileDescription").value = "";
+
+        alert("Profil publié avec succès !");
+      });
+
+      updateAdminUI();
+    });
+  </script>
+</body>
+</html>
